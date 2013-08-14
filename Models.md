@@ -5,8 +5,12 @@ The Gaussian model assumes that the number of bikes at a station is a continuous
 
 [insert model equation]
 
-This model does not assume any limits to the values the outcome variable can take. This means that the model could predict 25 bikes at a station with only 20 slots. Because this is nonsensical given our prediction goals, we decided to look into other models.
+This model does not impose any limits on the values the outcome variable can take. This means that the model could predict there will be 25 bikes at a station with only 20 slots. Because this is nonsensical given our prediction goals, we decided to look into other models.
 
 ## Binary Logistic Regression
-The binary logistic regression predicts the probability of any given slot at the station being full. To 
+The binary logistic regression predicts the probability of any given slot at the station being full. 
+
+[model equation]
+
+
 
