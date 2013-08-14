@@ -8,7 +8,7 @@ This model does not impose any limits on the values the outcome variable can tak
 ## Binary Logistic Regression
 The binary logistic regression predicts the probability of any given slot at the station being full. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station. 
 
-[model equation]
+<math> p(x) = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature)}}<math>
 
 ## Ordinal Logistic Regression
 The ordinal logistic regression uses the same regressors as the binary logistic regression.  However, rather than modeling the probability of a single slot being full, the ordinal logistic regression models the breaks in the logit function that determine which of the possible states (empty, one bike, two bikes, ..., full) is most likely. 
