@@ -1,1 +1,2 @@
 Welcome to the bikeshare wiki!
+<img src="http://latex.codecogs.com/gif.latex?log(\lambda_i(t))=\alpha^{(i)}+\beta_1^{(i)}\cdot\text{sin}(2\pi\cdot\frac{t}{N})+\beta_2^{(i)}\cdot\text{cos}(2\pi\cdot\frac{t}{N})" border="0"/>
