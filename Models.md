@@ -1,1 +1,3 @@
-Some copy 
+Generalized Linear Models
+
+Gaussian
