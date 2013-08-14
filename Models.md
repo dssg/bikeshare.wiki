@@ -13,4 +13,9 @@ The binary logistic regression predicts the probability of any given slot at the
 [model equation]
 
 ## Ordinal Logistic Regression
+The ordinal logistic regression uses the same regressors as the binary logistic regression.  However, rather than modeling the probability of a single slot being full, the ordinal logistic regression models the breaks in the logit function that determine which of the possible states (empty, one bike, two bikes, ..., full) is most likely. 
 
+[model equation]
+
+## Poisson Point Process
+The Poisson process models the rate of bikes arriving at and leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
