@@ -10,10 +10,10 @@ To prevent this problem, bikeshare operators drive trucks around to reallocate b
 This wiki is the central place to learn about bikeshare rebalancing issues in the context of this project, the data we used, the methods we used to solve it, and our findings.
 
 ## Sections
-- [Problem: Bikeshare Rebalancing and System Availability](./problem)
-- [Data: Realtime and Historical Bikeshare System Status](./data)
-- [Methodology: A series of statistical models](./methodology)
-- [Results: Validating our Models](./results)
-- [Analysis: Station Statistics and Information](./analysis)
-- [Future-Work](./future-work)
-- [Webapp: A tool for Bikeshare Rebalancing Dispatchers](./webapp)
+- [Problem: Bikeshare Rebalancing and System Availability](./wiki/problem)
+- [Data: Realtime and Historical Bikeshare System Status](./wiki/data)
+- [Methodology: A series of statistical models](./wiki/methodology)
+- [Results: Validating our Models](./wiki/results)
+- [Analysis: Station Statistics and Information](./wiki/analysis)
+- [Future-Work](./wiki/future-work)
+- [Webapp: A tool for Bikeshare Rebalancing Dispatchers](./wiki/webapp)
