@@ -1,0 +1,1 @@
+Talk about the model validation script here. 
