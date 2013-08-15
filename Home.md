@@ -10,6 +10,7 @@ To prevent this problem, bikeshare operators drive trucks around to reallocate b
 This wiki is the central place to learn about bikeshare rebalancing issues in the context of this project, the data we used, the methods we used to solve it, and our findings.
 
 Here in Chicago, we're working with Divvy Bikeshare to help rebalance bikes. 
+
 ![Divvy bike share](http://dssg.io/img/partners/divvy.jpg)
 
 ## Sections
