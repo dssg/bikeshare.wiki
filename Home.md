@@ -1,4 +1,11 @@
-Welcome to the bikeshare wiki!
+## About
+Bike share is citywide bike rental - you can take a bike out at a station on one street corner and drop it off at another.
+
+Popular in Europe and Asia, bike share has landed in the United States: Boston, DC, and New York launched systems in the past few years, San Francisco and Seattle are next.
+
+These systems share a central flaw, however: because of commuting patterns, bikes tend to pile up downtown in morning and on the outskirts in the afternoon. This imbalance can make using bikeshare difficult, because people can’t take out bikes from empty stations, or finish their rides at full stations.
+
+To prevent this problem, bikeshare operators drive trucks around to reallocate bikes from full stations to empty ones. In bikeshare parlance, this is called rebalancing.
 
 ## Sections
 - [Problem: Bikeshare Rebalancing and System Availability](./problem)
