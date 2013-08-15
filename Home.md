@@ -7,7 +7,7 @@ These systems share a central flaw, however: because of commuting patterns, bike
 
 To prevent this problem, bikeshare operators drive trucks around to reallocate bikes from full stations to empty ones. In bikeshare parlance, this is called rebalancing. We are building a tool to predict the number of spots & bikes in any given station in one hour to help the dispatchers of bikeshare rebalancing systems act in a predictive, rather than reactive matter. 
 
-This wiki is the central place to learn about the social problem we worked on, the data we used, the methods we used to solve it, and our findings
+This wiki is the central place to learn about bikeshare rebalancing issues in the context of this project, the data we used, the methods we used to solve it, and our findings.
 
 ## Sections
 - [Problem: Bikeshare Rebalancing and System Availability](./problem)
