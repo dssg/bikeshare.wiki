@@ -5,7 +5,9 @@ Popular in Europe and Asia, bike share has landed in the United States: Boston, 
 
 These systems share a central flaw, however: because of commuting patterns, bikes tend to pile up downtown in morning and on the outskirts in the afternoon. This imbalance can make using bikeshare difficult, because people can’t take out bikes from empty stations, or finish their rides at full stations.
 
-To prevent this problem, bikeshare operators drive trucks around to reallocate bikes from full stations to empty ones. In bikeshare parlance, this is called rebalancing.
+To prevent this problem, bikeshare operators drive trucks around to reallocate bikes from full stations to empty ones. In bikeshare parlance, this is called rebalancing. We are building a tool to predict the number of spots & bikes in any given station in one hour to help the dispatchers of bikeshare rebalancing systems act in a predictive, rather than reactive matter. 
+
+This wiki is the central place to learn about the social problem we worked on, the data we used, the methods we used to solve it, and our findings
 
 ## Sections
 - [Problem: Bikeshare Rebalancing and System Availability](./problem)
