@@ -1,6 +1,6 @@
 The central problem facing bike share systems is rebalancing. Because of commuting patterns, bikes tend to pile up downtown in the morning and in residential areas in the afternoon. This imbalance can make bike share ineffective because riders cannot take out bikes from empty stations or return bikes to full stations. 
 
-[[https://github.com/dssg/bikeshare/blob/master/for_wiki/stations_over_time.PNG]]
+[[https://github.com/dssg/bikeshare/blob/master/for_wiki/stations_over_time.PNG?raw=true]]
 
 # Solving the Problem- Now
 
