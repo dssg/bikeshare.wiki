@@ -1,11 +1,4 @@
-We attempted several different models in order to properly predict the state of the system, this section contains a write-up of each attempt. 
-
-## Gaussian
-The Gaussian model assumes that the number of bikes at a station is a continuous outcome, and that the number of bikes is a combination of the effects of the predictor variables and some error, which is normally distributed with mean zero and a constant variance. 
-
-[insert model equation]
-
-This model does not impose any limits on the values the outcome variable can take. This means that the model could predict there will be 25 bikes at a station with only 20 slots. Because this is nonsensical given our prediction goals, we decided to look into other models.
+We implemented several types of model to predict the number of bikes that will be at a given station. We are in the process of assessing the predictive power of these models, but here is a brief outline of the approaches.
 
 ## Binary Logistic Regression
 The binary logistic regression predicts the probability of any given slot at the station being full. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station. 
@@ -19,3 +12,10 @@ The ordinal logistic regression uses the same regressors as the binary logistic 
 
 ## Poisson Point Process
 The Poisson process models the rate of bikes arriving at and leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
+
+## Gaussian
+The Gaussian model assumes that the number of bikes at a station is a continuous outcome, and that the number of bikes is a combination of the effects of the predictor variables and some error, which is normally distributed with mean zero and a constant variance. 
+
+[insert model equation]
+
+This model does not impose any limits on the values the outcome variable can take. This means that the model could predict there will be 25 bikes at a station with only 20 slots. Because this is nonsensical given our prediction goals, we decided to look into other models.
