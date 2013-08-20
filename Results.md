@@ -35,5 +35,5 @@ We also compared the predicted probability of a station being empty or full, as 
 where n is the number of times the model is fit using the rolling training set process described above.
 
 <p align="center">
-![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_ind_poisson.png?raw=true)
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_ind_poisson.png?raw=true" border="0"/>
 </p>
