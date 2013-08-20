@@ -1,3 +1,9 @@
+##Simulated number of bikes 
+Using the rate parameters estimated by the model and the current number of bikes at a station, we can simulate the stochastic process and infer bike availability in the future. 
+
+Not only can we simulate conditional distribution, but we can also use the simulation to find the probability that a station will be empty or full within the next hour. 
+
+
 ## Mean Squared Error Validation
 
 To validate our model, we used out-of-sample validation with a rolling time window. We used the first year of data to train our model and predicted, in 15-minute increments, the hour after the training set ended. We then added one day and one hour to our training set and repeated the process. Hence if our first predictions were for a Monday from 9 A.M. to 10 A.M., the second predictions are for a Tuesday from 10 A.M. to 11 A.M. As the size of the training set increases, we predict for times and dates throughout the week. 
