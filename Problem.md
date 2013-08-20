@@ -1,11 +1,13 @@
-The central problem facing bike share systems is rebalancing. Because of commuting patterns, bikes tend to pile up downtown in the morning and in residential areas in the afternoon. This imbalance can make bike share ineffective because riders cannot take out bikes from empty stations or return bikes to full stations. 
+##What Happens Now
 
-![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/stations_over_time.PNG?raw=true)
+While bike share is an excellent way to improve the commuting options of city residents, it is not perfect. The systems share a central flaw: because of commuting patterns, bikes tend to pile up downtown in morning and in residential areas in the afternoon. This imbalance can make using bike share difficult because people can’t take out bikes from empty stations or finish their rides at full stations.
 
-# Solving the Problem- Now
+<p align="center">
+<img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/stations_over_time.PNG?raw=true"/>
+</p>
 
-Right now, operators rebalance by <a href="http://www.cabitracker.com/status.php">looking at how long</a> stations have been empty or full and dispatching the nearest available rebalancing truck. So they can only see the current number of bikes at each station - not how many will be there in an hour or two. This is fine for reacting to empty and full stations, but we think we could do better by helping dispatchers anticipate problem stations ahead of time. 
+To combat this problem, bike share operators drive trucks around redistributing bikes from full stations to empty ones. In bike share parlance, this redistribution is called rebalancing. Right now, operators rebalance by <a href="http://www.cabitracker.com/status.php">looking at how long</a> stations have been empty or full and dispatching the nearest available rebalancing truck. So they can only see the current number of bikes at each station - not how many will be there in an hour or two. This is fine for **reacting** to empty and full stations, but we think we could do better by helping dispatchers **anticipate** problem stations ahead of time. 
 
-# Solving the Problem- Where We Can Help
+##Rolling Forward
 
-By analyzing weather and bike share station trends we predict how many bikes will be at the station in the future. Using our predictions, dispatchers can proactively adjust the distribution of bikes before stations are actually empty or full, diffusing problems that could hinder riders. 
+To help bike share operators transition from this reactive to a proactive approach to rebalancing, we are building a tool to predict the number of avilable spots & bikes in any given station. By analyzing weather and bike share station trends we predict how many bikes will be at the station in the future. Using our predictions, dispatchers can proactively adjust the distribution of bikes before stations are actually empty or full, diffusing problems that could hinder riders. 
