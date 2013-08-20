@@ -18,6 +18,6 @@ To calculate MSE in terms of expected number of bikes, we used our Poisson model
  
 where n is the number of times the model is fit using the rolling training set process described above.
 
-[insert MSE plot here]
+![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_poisson_bikes.PNG?raw=true)
 
 We also compared the predicted probability, predicted by the simulation described above, of a station being empty or full to an indicator of whether the station was actually empty or full. 
