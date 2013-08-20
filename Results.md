@@ -14,18 +14,26 @@ We compared our predictions to the actual number of bikes at a station using mea
 
 To calculate MSE in terms of expected number of bikes, we used our Poisson model to predict the number of bikes at a station. So for example, the MSE at 15 minutes is calculated using
 
+<p align="center">
 <img src="http://latex.codecogs.com/gif.latex?Error_{15\ min} = \frac{1}{n} \sum (predicted\ bikes_{15\ min} - actual\ bikes_{15\ min})^2" border="0"/>
+</p>
  
 where n is the number of times the model is fit using the rolling training set process described above.
 
 Below is the plot of MSE in terms of number of bikes for several time points after the end of the training window. 
 
+<p align="center">
 ![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_poisson_bikes.png?raw=true)
+</p>
 
 We also compared the predicted probability of a station being empty or full, as found by the simulation described above, to an indicator of whether the station was actually empty or full. 
 
+<p align="center">
 <img src="http://latex.codecogs.com/gif.latex?Error_{15\ min} = \frac{1}{n} \sum (predicted\ probability\ empty_{15\ min} - \mathbb{I}[actually\ empty_{15\ min}])^2" border="0"/>
+</p>
 
 where n is the number of times the model is fit using the rolling training set process described above.
 
+<p align="center">
 ![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_ind_poisson.png?raw=true)
+</p>
