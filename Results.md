@@ -1,6 +1,8 @@
 ##Simulated number of bikes 
 Using the rate parameters estimated by the model and the current number of bikes at a station, we can simulate the stochastic process and infer bike availability in the future. 
 
+![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_simulated_number_of_bikes.PNG?raw=true)
+
 Not only can we simulate conditional distribution, but we can also use the simulation to find the probability that a station will be empty or full within the next hour. 
 
 
