@@ -24,7 +24,7 @@ Below is the plot of MSE in terms of number of bikes for several time points aft
 
 We also compared the predicted probability of a station being empty or full, as found by the simulation described above, to an indicator of whether the station was actually empty or full. 
 
-<img src="http://latex.codecogs.com/gif.latex?Error_{15\ min} = \frac{1}{n} \sum (predicted\ probability\ empty_{15\ min} - \mathbb{I}(actually\ empty_{15\ min}))^2" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?Error_{15\ min} = \frac{1}{n} \sum (predicted\ probability\ empty_{15\ min} - \mathbb{I}[actually\ empty_{15\ min}])^2" border="0"/>
 
 where n is the number of times the model is fit using the rolling training set process described above.
 
