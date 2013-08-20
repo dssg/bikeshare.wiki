@@ -1,7 +1,11 @@
-We implemented several types of model to predict the number of bikes that will be at a given station. We are in the process of assessing the predictive power of these models, but here is a brief outline of the approaches.
+We implemented several types of models to predict the number of bikes that will be at a given station. All models were fit with regard to a single station, since we do not have trip data available at this time to know which stations bikes were moving between. 
+
+For predictor variables, the models all use the current number of bikes and available slots at a station, hour of the day, and temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station 15 and 30 minutes ago. 
+
+For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
 ## Poisson Point Process
-The Poisson process models the rate of bikes arriving at and leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
+The Poisson process models the waiting time between bikes arriving at or leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
 
 <p align="center">
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
