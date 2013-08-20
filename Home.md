@@ -1,7 +1,7 @@
 ## About
 Bike share is citywide bike rental - you can take a bike out at a station on one street corner and drop it off at another.
 
-Popular in Europe and Asia, bike share has landed in the United States - Boston, DC, and New York to name a few - in the past few years. Soon San Francisco and Seattle will join these cities with systems of their own.
+Popular in Europe and Asia, bike share has landed in the United States with systems popping up in Boston, DC, and New York to name a few. Soon San Francisco and Seattle will join these cities with systems of their own.
 
 This wiki is the central place to learn about bike share rebalancing issues in the context of this project, the data we used, the methods we implemented, and our findings.
 
