@@ -31,7 +31,7 @@ timestamp | bikes | spaces | unbalanced
 2013-07-04 17:54:03| 838 | 1058 | 364
 2013-07-04 17:52:03| 826 | 1070 | 368
 
-###Schema of BIXIV2 (Version 2)
+###Schema of JSON API (Version 2)
 Chicago and New York use the JSON API. The APIs use a slightly different schema than the XML API cities. The tables we build are still at the individual and aggregated levels:
 
 ####Individual Level Table
