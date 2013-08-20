@@ -20,4 +20,4 @@ where n is the number of times the model is fit using the rolling training set p
 
 [insert MSE plot here]
 
-We also compared the predicted probability, predicted by simulation, of a station being empty or full to an indicator of whether the station was actually empty or full. 
+We also compared the predicted probability, predicted by the simulation described above, of a station being empty or full to an indicator of whether the station was actually empty or full. 
