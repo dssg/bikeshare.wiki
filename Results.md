@@ -21,3 +21,5 @@ where n is the number of times the model is fit using the rolling training set p
 ![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_poisson_bikes.png?raw=true)
 
 We also compared the predicted probability, predicted by the simulation described above, of a station being empty or full to an indicator of whether the station was actually empty or full. 
+
+<img src="http://latex.codecogs.com/gif.latex?MSE\ Indicator_{15\ minutes} = \frac{1}{n} \sum (predicted\ probability\ empty\ or\ full_{15\ minutes} - \mathbb{I}(actually\ empty\ or\ full_{15\ minutes})^2" border="0"/>
