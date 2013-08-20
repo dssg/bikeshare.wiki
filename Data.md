@@ -1,4 +1,4 @@
-## The Data: Real-Time Bike Share Station Availability and Weather
+##Real-Time Bike Share Station Availability and Weather
 
 [Alta Bicycle Share](http://www.altabicycleshare.com/) runs the bike share systems in [Boston](thehubway.com/), [Washington DC](http://www.capitalbikeshare.com/), [Minneapolis](https://www.niceridemn.org/), [New York](http://citibikenyc.com/), and [Chicago](http://divvybikes.com/). The website for each system allows public access to either an XML ("Version 1") or JSON ("Version 2") API. 
 
@@ -10,7 +10,7 @@ Researcher [Oliver O'Brien](http://oobrien.com/) has been crawling these APIs si
 
 We also use historical weather data as a predictor in our models. We've written scripts to get it from Forecast.io (details below).
 
-### Schema of XML API (Version 1)
+###Schema of XML API (Version 1)
 Boston, Washington D.C., and Minneapolis all use the XML API. 
 
 Our script [create_db.sql](https://github.com/dssg/bikeshare/blob/master/data/create_db.sql) builds two types of tables, one at the individual station level called `bike_ind_<cityname>` (e.g., `bike_ind_boston`) and the other at the aggregated city level called `bike_agg_<cityname>` (e.g., `bike_agg_boston`). The tables use the following schema:
