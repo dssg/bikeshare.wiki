@@ -17,5 +17,5 @@ Here in Chicago, we're working with Divvy Bike Share to help rebalance bikes.
 - [Methodology: A series of statistical models](./wiki/methodology)
 - [Results: Validating our Models](./wiki/results)
 - [Analysis: Station Statistics and Information](./wiki/analysis)
-- [Future-Work](./wiki/future-work)
+- [Future Work](./wiki/future-work)
 - [Webapp: A tool for Bikeshare Rebalancing Dispatchers](./wiki/webapp)
