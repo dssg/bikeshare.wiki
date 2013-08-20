@@ -3,8 +3,6 @@ Using the rate parameters estimated by the Poisson model and the current number 
 
 ![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_simulated_number_of_bikes.PNG?raw=true)
 
-Not only can we simulate conditional distribution, but we can also use the simulation to find the probability that a station will be empty or full within the next hour. 
-
 
 ## Mean Squared Error Validation
 
@@ -22,7 +20,7 @@ Below is the plot of MSE in terms of number of bikes for several time points aft
 
 ![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_poisson_bikes.png?raw=true)
 
-We also compared the predicted probability, predicted by the simulation described above, of a station being empty or full to an indicator of whether the station was actually empty or full. 
+We also compared the predicted probability of a station being empty or full, as found by the simulation described above, to an indicator of whether the station was actually empty or full. 
 
 <img src="http://latex.codecogs.com/gif.latex?Error_{15\ min} = \frac{1}{n} \sum (predicted\ probability\ empty_{15\ min} - \mathbb{I}(actually\ empty_{15\ min}))^2" border="0"/>
 
