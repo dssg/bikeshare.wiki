@@ -2,10 +2,12 @@ We implemented several types of models to predict the number of bikes that will 
 
 For predictor variables, the models all use the current number of bikes and available slots at a station, hour of the day, and temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station 15 and 30 minutes ago. 
 
+Depending on the year of the observation, the number of bikes at a station is recorded either every minute or every two minutes. When we modeled using all observations, changes in the number of bikes were extremely rare, since observations were so frequent. We decided to aggregate data to intervals of 15 minutes so that we would see events in a larger proportion of our data. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the observations) and we are currently in the process of choosing the one that best suits our needs.
+
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
-## Poisson Point Process
-The Poisson process models the waiting time between bikes arriving at or leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
+##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
+The Poisson process models the waiting time between events, in our case a bike arriving at or leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
 
 <p align="center">
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
