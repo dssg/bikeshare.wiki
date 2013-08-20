@@ -1,1 +1,7 @@
-Talk about the model validation script here. 
+## Mean Squared Error Validation
+
+To validate our model, we used out-of-sample validation with a rolling time window. We used the one year of data to train our model and predicted the hour after the training set ended. We then added one day and one hour to our training set and repeated the process. Hence if our first predictions were for a Monday from 9 A.M. to 10 A.M., the second predictions are for a Tuesday from 10 A.M. to 11 A.M. As the size of the training set increases, we predict for times and dates throughout the week. 
+
+To compare our predictions to the actual number of bikes at a station using mean squared error (MSE). We looked at two different versions of MSE: one that focused on the expected number of bikes and one in terms of the probability that a station would be empty or full. For each version, we calculated MSE 15 minutes, 30 minutes, 45 minutes, and 60 minutes in the future. 
+
+To calculate MSE in terms of expected number of bikes, we used our Poisson model to predict the number of bikes 
