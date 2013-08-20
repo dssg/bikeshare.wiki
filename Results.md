@@ -23,7 +23,7 @@ where n is the number of times the model is fit using the rolling training set p
 Below is the plot of MSE in terms of number of bikes for several time points after the end of the training window. 
 
 <p align="center">
-![stations_over_time](https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_poisson_bikes.png?raw=true)
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_poisson_bikes.png?raw=true" border="0"/>
 </p>
 
 We also compared the predicted probability of a station being empty or full, as found by the simulation described above, to an indicator of whether the station was actually empty or full. 
