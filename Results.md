@@ -9,3 +9,7 @@ To calculate MSE in terms of expected number of bikes, we used our Poisson model
 <img src="http://latex.codecogs.com/gif.latex?MSE_{15\ minutes} = \frac{1}{n} \sum (predicted\ bikes_{15\ minutes} - actual\ bikes_{15\ minutes})^2" border="0"/>
  
 where n is the number of times the model is fit using the rolling training set process described above.
+
+[insert MSE plot here]
+
+We also compared the predicted probability, predicted by simulation, of a station being empty or full to an indicator of whether the station was actually empty or full. 
