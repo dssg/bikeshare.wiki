@@ -10,6 +10,6 @@ The graph below shows patterns for Washington, D.C. stations, with data averaged
 
 To combat this problem, bike share operators drive trucks around redistributing bikes from full stations to empty ones. In bike share parlance, this redistribution is called **rebalancing**. Right now, operators rebalance by <a href="http://www.cabitracker.com/status.php">looking at how long</a> stations have been empty or full and dispatching the nearest available rebalancing truck. So they can only see the current number of bikes at each station - not how many will be there in an hour or two. This is fine for **reacting** to empty and full stations, but we think we could do better by helping dispatchers **anticipate** problem stations ahead of time. 
 
-##Rolling Forward
+##How We Can Help
 
 To help bike share operators transition from this reactive to a proactive approach to rebalancing, we are building a tool to predict the number of available spots and bikes at any given station. By analyzing weather and bike share station trends, as well as taking into account the number of bikes currently at the station, we predict how many bikes will be at the station in the future. Using our predictions, dispatchers can proactively adjust the distribution of bikes before stations are actually empty or full, diffusing problems that could hinder riders. 
