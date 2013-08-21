@@ -9,6 +9,8 @@ For more details about data used to build the models, see the [data](./data) pag
 ##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
 The Poisson process models the waiting time between events, in our case a bike arriving at or leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
 
+Below, the number of bikes at a station is shown on the y-axis, and time is on the x-axis. Bikes leaving the station are indicated with a green arrow down and a corresponding green dot on the time axis below. The Poisson process for bikes leaving the station models the time between these green dots. Likewise for the red dots that indicate bikes arriving at the station. 
+
 <p align="center">
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
 </p>
