@@ -28,8 +28,6 @@ To perform the simulation, we draw from an exponential distribution where <img s
 <img src="http://latex.codecogs.com/gif.latex?\hat{p} = \mathbb{P}(arrival) = \frac{\lambda_{arrival}}{\lambda_{departure}+\lambda_{arrival}}" border="0"/>
 </p>
 
-and departure with probability <img src="http://latex.codecogs.com/gif.latex?1 -\mathbb{P}(arrival)" border="0"/>
-
 We use this result to update the number of bikes at the station and simulate the waiting time to the next event.
 
 If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between zero and the number of slots at the station.
