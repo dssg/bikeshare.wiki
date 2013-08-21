@@ -1,4 +1,4 @@
-We implemented several types of models to predict the number of bikes that will be at a given station. All models were fit with regard to a single station, since at this time we do not have trip data available to know which stations bikes were moving between. 
+We implemented several types of models to predict the number of bikes that will be at a given station after a specified amount of time. All models were fit with regard to a single station, since at this time we do not have trip data available to know which stations bikes were moving between. 
 
 For predictor variables, the models all use the current number of bikes and available slots at a station, hour of the day, and temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station 15 and 30 minutes ago. 
 
