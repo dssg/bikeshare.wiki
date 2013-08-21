@@ -9,7 +9,7 @@ One issue we faced was that bikes arriving and departing were relatively rare be
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
 ##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
-The Poisson process models the waiting time between events, in our case a bike arriving at or leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
+The Poisson process is a model of the waiting time between events, in our case a bike leaving or arriving at the station. We make the reasonable assumption that the arriving and leaving processes are independent. This assumption allows us to model the rates for each of these processes separately. 
 
 Below, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. The Poisson process for bikes leaving the station models the time between these green dots. Likewise for the red dots that indicate bikes arriving at the station. 
 
