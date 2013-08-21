@@ -15,6 +15,8 @@ Below, the number of bikes at a station is shown on the vertical axis, and time 
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
 </p>
 
+After the rate parameters are calculated for the arrival and leaving processes, they are added together for the simulation. So if the process of bikes arriving has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>, and the process of bikes departing has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/>, the waiting time for any event (either a bike arriving or leaving) has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}+\lambda_{arrival}" border="0"/>.  between events has an exponential distribution with a rate parameter that is the sum of the arrival and departure rate parameters. 
+
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
 The binary logistic regression predicts the probability of any given slot at the station being full.  
 
