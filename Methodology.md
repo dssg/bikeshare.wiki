@@ -18,8 +18,20 @@ Below, the number of bikes at a station is shown on the vertical axis, and time 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
 The binary logistic regression predicts the probability of any given slot at the station being full. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station. 
 
+To incorporate the current number of bikes at the station, as well as the number of bikes 15 and 30 minutes ago, the Python package <a href="http://statsmodels.sourceforge.net/">statsmodels</a> uses the log odds of the probability of a slot being full. At any observation, we can estimate the probability of a slot being full as 
+
 <p align="center">
-<img src="http://latex.codecogs.com/gif.latex?p(x) = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature)}}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?\hat{p} = \frac{number\ of\ bikes\ available}{number\ of\ slots\ available}" border="0"/>
+</p>
+
+and the log odds as
+
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?log\ odds(\hat{p}) = log(\frac{\hat{p}}{1 - \hat{p}})" border="0"/>
+</p>
+
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?p = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature)}}" border="0"/>
 </p>
 
 ## Ordinal Logistic Regression
