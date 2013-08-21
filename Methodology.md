@@ -29,7 +29,7 @@ and departure with probability <img src="http://latex.codecogs.com/gif.latex?1 -
 
 We use this result to update the number of bikes at the station and simulate the waiting time to the next event.
 
-If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between 0 and the number of slots at the station.
+If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between zero and the number of slots at the station.
 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
 The binary logistic regression predicts the probability that any given slot at a station is full.  
