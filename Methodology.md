@@ -9,6 +9,25 @@ One issue we faced was that bikes arriving and departing were relatively rare be
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
 ##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
+The Poisson process models the waiting time between events, in our case a bike arriving at or leaving the station. Because we assume the arrival and leaving processes are independent, the rates for these are modeled separately. 
+
+Below, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. The Poisson process for bikes leaving the station models the time between these green dots. Likewise for the red dots that indicate bikes arriving at the station. 
+
+<p align="center">
+<img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
+</p>
+
+We implemented several types of models to predict the number of bikes that will be at a given station after a specified amount of time. Since we currently do not have  data that details which stations bikes were moving between, all models were fit with regard to a single station.
+
+The predictor variables of the models are the current number of bikes at a station, the available slots at a station, the hour of the day, and the current temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station fifteen and thirty minutes ago. 
+
+Depending on the year of the observation, the number of bikes at a station is recorded either every minute or every two minutes. 
+
+One issue we faced was that bikes arriving and departing were relatively rare because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the observations), and we are currently assessing which method best suits our needs.
+
+For more details about data used to build the models, see the [data](./data) page of this wiki. 
+
+##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
 The Poisson process is a model of the waiting time between events, in our case a bike leaving or arriving at the station. We make the reasonable assumption that the arriving and leaving processes are independent. This assumption allows us to model the rates for each of these processes separately. 
 
 Below, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. Likewise the red dots indicate bikes arriving at the station. The Poisson process for bikes leaving the station models the time between these dots of the same color.
@@ -17,12 +36,16 @@ Below, the number of bikes at a station is shown on the vertical axis, and time 
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
 </p>
 
-After the rate parameters are calculated for the arrival and leaving processes, they are added together for the simulation. To perform the simulation, we draw from an exponential distribution with rate parameter the sum of the departure and arrival rate parameters. This gives us the time the next even happens but not which event it is. To decide which event it is, we flip a "p-hat" coin with the probability of it being an arrival.   So if the process of bikes arriving has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>, and the process of bikes departing has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/>, then the waiting time for either event (a bike arriving _or_ leaving) has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}+\lambda_{arrival}" border="0"/>. 
+To begin the simulation we first calculate the rate parameters:
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival} = \bar{X}_{arrival}\\ \lambda_{departure} = \bar{X}_{departure}" border="0"/>
+</p>
+We then add the rate parameters together for the simulation, and  the waiting time for either event (a bike arriving _or_ leaving) has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}+\lambda_{arrival}" border="0"/>. 
 
-The simulation produces a Poisson process with this combined rate parameter. To decide whether the event is an arrival or departure, the simulation assigns arrival with probability
+To perform the simulation, we draw from an exponential distribution where <img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>. This gives us the time the next event happens but not what type of event it is. To decide whether the event is an arrival or departure, we flip a <img src="http://latex.codecogs.com/gif.latex?\hat{p}" border="0"/> coin where  
 
 <p align="center">
-<img src="http://latex.codecogs.com/gif.latex?\mathbb{P}(arrival) = \frac{\lambda_{arrival}}{\lambda_{departure}+\lambda_{arrival}}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?\hat{p} = \mathbb{P}(arrival) = \frac{\lambda_{arrival}}{\lambda_{departure}+\lambda_{arrival}}" border="0"/>
 </p>
 
 and departure with probability <img src="http://latex.codecogs.com/gif.latex?1 -\mathbb{P}(arrival)" border="0"/>
