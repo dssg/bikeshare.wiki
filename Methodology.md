@@ -30,8 +30,10 @@ and the log odds as
 <img src="http://latex.codecogs.com/gif.latex?log\ odds(\hat{p}) = log(\frac{\hat{p}}{1 - \hat{p}})" border="0"/>
 </p>
 
+With the incorporation of these three log odds predictors, the equation that models the probability of a slot being full is
+
 <p align="center">
-<img src="http://latex.codecogs.com/gif.latex?p = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature)}}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?p = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature + \beta_4*log\ odds\ \hat{p}_{now} + \beta_5*log\ odds\ \hat{p}_{15\ min} + \beta_6*log\ odds\ \hat{p}_{30\ min})}}" border="0"/>
 </p>
 
 ## Ordinal Logistic Regression
