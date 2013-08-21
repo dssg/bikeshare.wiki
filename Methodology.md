@@ -1,8 +1,10 @@
-We implemented several types of models to predict the number of bikes that will be at a given station after a specified amount of time. All models were fit with regard to a single station, since at this time we do not have trip data available to know which stations bikes were moving between. 
+We implemented several types of models to predict the number of bikes that will be at a given station after a specified amount of time. Since we currently do not have  data that details which stations bikes were moving between, all models were fit with regard to a single station.
 
-For predictor variables, the models all use the current number of bikes and available slots at a station, hour of the day, and temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station 15 and 30 minutes ago. 
+The predictor variables of the models are the current number of bikes at a station, the available slots at a station, the hour of the day, and the current temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station fifteen and thirty minutes ago. 
 
-Depending on the year of the observation, the number of bikes at a station is recorded either every minute or every two minutes. When we modeled using all of these observations, changes in the number of bikes were extremely rare, since observations were so frequent. We decided to aggregate data to intervals of 15 minutes so that we would see events in a larger proportion of our data. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the observations) and we are currently in the process of choosing the one that best suits our needs.
+Depending on the year of the observation, the number of bikes at a station is recorded either every minute or every two minutes. 
+
+One issue we faced was that bikes arriving and departing were relatively rare because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the observations), and we are currently assessing which method best suits our needs.
 
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
@@ -30,7 +32,7 @@ We use this result to update the number of bikes at the station and simulate the
 If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between 0 and the number of slots at the station.
 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
-The binary logistic regression predicts the probability of any given slot at the station being full.  
+The binary logistic regression predicts the probability that any given slot at a station is full.  
 
 To incorporate the current number of bikes at the station, as well as the number of bikes 15 and 30 minutes ago, the Python package <a href="http://statsmodels.sourceforge.net/">statsmodels</a> uses the log odds of the probability of a slot being full. At any observation, we can estimate the probability of a slot being full as 
 
@@ -56,14 +58,5 @@ With the incorporation of these three log odds predictors, the equation that mod
 
 This modeled probability can be used in the <a href="http://en.wikipedia.org/wiki/Binomial_distribution#Probability_mass_function">binomial probability mass function</a> to calculate the probability that there are k bikes at the station, with k from 0 to the number of slots at the station. For our purposes, k of 0, indicating empty, and k equal to the number of slots, indicating full, are of the most interest. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station.
 
-## Ordinal Logistic Regression
-The ordinal logistic regression uses the same regressors as the binary logistic regression.  However, rather than modeling the probability of a single slot being full, the ordinal logistic regression models the breaks in the logit function that determine which of the possible states (empty, one bike, two bikes, ..., full) is most likely. 
-
-[model equation]
-
-## Gaussian
-The Gaussian model assumes that the number of bikes at a station is a continuous outcome, and that the number of bikes is a combination of the effects of the predictor variables and some error, which is normally distributed with mean zero and a constant variance. 
-
-[insert model equation]
-
-This model does not impose any limits on the values the outcome variable can take. This means that the model could predict there will be 25 bikes at a station with only 20 slots. Because this is nonsensical given our prediction goals, we decided to look into other models.
+## Other Methods Considered
+We also tried ordinal logistic regression, linear regression, and k-nearest neighbors regression.  These methods were not as successful for predicting the number of bikes for a variety of reasons. K-nearest neighbors was unsuccessful because the homogeneity of observations resulted in the model not being able to differentiate between candidate neighbors that were exact matches for the unlabeled point. We encountered problems with linear regression because the lack of boundary constraints. We dismissed ordinal regression at this time because of implementation issues.
