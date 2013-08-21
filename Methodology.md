@@ -15,7 +15,7 @@ Below, the number of bikes at a station is shown on the vertical axis, and time 
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
 </p>
 
-After the rate parameters are calculated for the arrival and leaving processes, they are added together for the simulation. So if the process of bikes arriving has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>, and the process of bikes departing has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/>, then the waiting time for any event (either a bike arriving or leaving) has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}+\lambda_{arrival}" border="0"/>. 
+After the rate parameters are calculated for the arrival and leaving processes, they are added together for the simulation. So if the process of bikes arriving has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>, and the process of bikes departing has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/>, then the waiting time for either event (a bike arriving _or_ leaving) has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}+\lambda_{arrival}" border="0"/>. 
 
 The simulation produces a Poisson process with this combined rate parameter. To decide whether the event is an arrival or departure, the simulation assigns arrival with probability
 
@@ -23,9 +23,11 @@ The simulation produces a Poisson process with this combined rate parameter. To 
 <img src="http://latex.codecogs.com/gif.latex?\mathbb{P}(arrival) = \frac{\lambda_{arrival}}{\lambda_{departure}+\lambda_{arrival}}" border="0"/>
 </p>
 
-We then use this result to update the number of bikes at the station and simulate the waiting time to the next event.
+and departure with probability <img src="http://latex.codecogs.com/gif.latex?\mathbb{P}(departure) = 1 -\mathbb{P}(arrival)" border="0"/>
 
-If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. 
+We use this result to update the number of bikes at the station and simulate the waiting time to the next event.
+
+If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between 0 and the number of slots at the station.
 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
 The binary logistic regression predicts the probability of any given slot at the station being full.  
