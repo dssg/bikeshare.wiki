@@ -15,10 +15,12 @@ Below, the number of bikes at a station is shown on the vertical axis, and time 
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
 </p>
 
-## Binary Logistic Regression
+##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
 The binary logistic regression predicts the probability of any given slot at the station being full. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station. 
 
+<p align="center">
 <img src="http://latex.codecogs.com/gif.latex?p(x) = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature)}}" border="0"/>
+</p>
 
 ## Ordinal Logistic Regression
 The ordinal logistic regression uses the same regressors as the binary logistic regression.  However, rather than modeling the probability of a single slot being full, the ordinal logistic regression models the breaks in the logit function that determine which of the possible states (empty, one bike, two bikes, ..., full) is most likely. 
