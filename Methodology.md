@@ -21,7 +21,6 @@ To begin the simulation we first calculate the rate parameters:
 <p align="center">
 <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival} = \bar{X}_{arrival}\\ \lambda_{departure} = \bar{X}_{departure}" border="0"/>
 </p>
-We then add the rate parameters together for the simulation, and  the waiting time for either event (a bike arriving _or_ leaving) has a rate parameter <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}+\lambda_{arrival}" border="0"/>. 
 
 To perform the simulation, we draw from an exponential distribution where <img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>. This gives us the time the next event happens but not what type of event it is. To decide whether the event is an arrival or departure, we flip a <img src="http://latex.codecogs.com/gif.latex?\hat{p}" border="0"/> coin where  
 
