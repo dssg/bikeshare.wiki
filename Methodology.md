@@ -33,7 +33,11 @@ and the log odds as
 With the incorporation of these three log odds predictors, the equation that models the probability of a slot being full is
 
 <p align="center">
-<img src="http://latex.codecogs.com/gif.latex?p = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature + \beta_4*log\ odds\ \hat{p}_{now} + \beta_5*log\ odds\ \hat{p}_{15\ min} + \beta_6*log\ odds\ \hat{p}_{30\ min})}}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?\hat{p}_{15\ min\ from\ now} = \frac{1}{1-e^{-\delta}}" border="0"/>
+</p>
+
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?where\ \delta = \beta_0 + \beta_1*hour + \beta_2*\mathbb{I}[weekend] +\beta_3 * temperature + \\ \beta_4*log\ odds\ \hat{p}_{now} + \beta_5*log\ odds\ \hat{p}_{15\ min\ ago} + \beta_6*log\ odds\ \hat{p}_{30\ min\ ago}" border="0"/>
 </p>
 
 This modeled probability can be used in the <a href="http://en.wikipedia.org/wiki/Binomial_distribution#Probability_mass_function">binomial probability mass function</a> to calculate the probability that there are k bikes at the station, with k from 0 to the number of slots at the station. For our purposes, k of 0, indicating empty, and k equal to the number of slots, indicating full, are of the most interest. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station.
