@@ -23,7 +23,7 @@ The simulation produces a Poisson process with this combined rate parameter. To 
 <img src="http://latex.codecogs.com/gif.latex?\mathbb{P}(arrival) = \frac{\lambda_{arrival}}{\lambda_{departure}+\lambda_{arrival}}" border="0"/>
 </p>
 
-and departure with probability <img src="http://latex.codecogs.com/gif.latex?\mathbb{P}(departure) = 1 -\mathbb{P}(arrival)" border="0"/>
+and departure with probability <img src="http://latex.codecogs.com/gif.latex?1 -\mathbb{P}(arrival)" border="0"/>
 
 We use this result to update the number of bikes at the station and simulate the waiting time to the next event.
 
