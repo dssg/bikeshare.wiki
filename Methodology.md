@@ -23,6 +23,9 @@ The simulation produces a Poisson process with this combined rate parameter. To 
 <img src="http://latex.codecogs.com/gif.latex?\mathbb{P}(arrival) = \frac{\lambda_{arrival}}{\lambda_{departure}+\lambda_{arrival}}" border="0"/>
 </p>
 
+We then use this result to update the number of bikes at the station and simulate the waiting time to the next event.
+
+If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. 
 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
 The binary logistic regression predicts the probability of any given slot at the station being full.  
