@@ -16,7 +16,7 @@ Below, the number of bikes at a station is shown on the vertical axis, and time 
 </p>
 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
-The binary logistic regression predicts the probability of any given slot at the station being full. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station. 
+The binary logistic regression predicts the probability of any given slot at the station being full.  
 
 To incorporate the current number of bikes at the station, as well as the number of bikes 15 and 30 minutes ago, the Python package <a href="http://statsmodels.sourceforge.net/">statsmodels</a> uses the log odds of the probability of a slot being full. At any observation, we can estimate the probability of a slot being full as 
 
@@ -35,6 +35,8 @@ With the incorporation of these three log odds predictors, the equation that mod
 <p align="center">
 <img src="http://latex.codecogs.com/gif.latex?p = \frac{1}{1-e^{-(\beta_0 + \beta_1*hour + \beta_2*\mathbb{I}(weekend) +\beta_3 * temperature + \beta_4*log\ odds\ \hat{p}_{now} + \beta_5*log\ odds\ \hat{p}_{15\ min} + \beta_6*log\ odds\ \hat{p}_{30\ min})}}" border="0"/>
 </p>
+
+This modeled probability can be used in the <a href="http://en.wikipedia.org/wiki/Binomial_distribution#Probability_mass_function">binomial probability mass function</a> to calculate the probability that there are k bikes at the station, with k from 0 to the number of slots at the station. For our purposes, k of 0, indicating empty, and k equal to the number of slots, indicating full, are of the most interest. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station.
 
 ## Ordinal Logistic Regression
 The ordinal logistic regression uses the same regressors as the binary logistic regression.  However, rather than modeling the probability of a single slot being full, the ordinal logistic regression models the breaks in the logit function that determine which of the possible states (empty, one bike, two bikes, ..., full) is most likely. 
