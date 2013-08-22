@@ -57,7 +57,9 @@ With the incorporation of these three log odds predictors, the equation that mod
 <img src="http://latex.codecogs.com/gif.latex?where\ \delta = \beta_0 + \beta_1*hour + \beta_2*\mathbb{I}[weekend] +\beta_3 * temperature + \\ \beta_4*log\ odds\ \hat{p}_{now} + \beta_5*log\ odds\ \hat{p}_{15\ min\ ago} + \beta_6*log\ odds\ \hat{p}_{30\ min\ ago}" border="0"/>
 </p>
 
-This modeled probability can be used in the <a href="http://en.wikipedia.org/wiki/Binomial_distribution#Probability_mass_function">binomial probability mass function</a> to calculate the probability that there are k bikes at the station, with k from 0 to the number of slots at the station. For our purposes, k of 0, indicating empty, and k equal to the number of slots, indicating full, are of the most interest. To find the expected number of bikes at a station, the probability of a slot being full is multiplied by the number of slots at the station.
+This modeled probability can be used in the <a href="http://en.wikipedia.org/wiki/Binomial_distribution#Probability_mass_function">binomial probability mass function</a> to calculate the probability that there are k bikes at the station, where k = {0, 1, … , N} and N is the number of slots. For our purposes, k = 0 (i.e. the station is empty) and k = N (i.e., the station is full) are the most interesting cases. 
+
+Once we run our model we can find the expected number of bikes at a station by multiplying the probability of a slot being full and N, the number of slots at the station.
 
 ## Other Methods Considered
 We also tried ordinal logistic regression, linear regression, and k-nearest neighbors regression.  These methods were not as successful for predicting the number of bikes for a variety of reasons. K-nearest neighbors was unsuccessful because the homogeneity of observations resulted in the model not being able to differentiate between candidate neighbors that were exact matches for the unlabeled point. We encountered problems with linear regression because the lack of boundary constraints. We dismissed ordinal regression at this time because of implementation issues.
