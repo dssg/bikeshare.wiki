@@ -65,3 +65,10 @@ We have built scrapers to fetch real-time bike station and weather data.
 	2. Make sure that the tables specified in `data/create_db.sql` exist.
 	3. Each city has its own script to load weather data, named as `historical_[[city_name]].py` (e.g., [historical_boston.py](https://github.com/dssg/bikeshare/blob/master/scrapers/weather/weather_updater.py)). Simply run that script to load in the data for each city. 
 	4. To keep the data fresh, schedule an hourly cronjob (see `scrapers/crontab.example`) of [weather_updater.py](https://github.com/dssg/bikeshare/blob/master/scrapers/weather/weather_updater.py).
+
+##Rebalancing Data
+We are trying to identify when a station will be full or empty.
+
+A bike share city most helpfully provided us with rebalancing data from year of rebalancing trips. This data details what station a bike started at, what station a bike ended up at, and the times associated with pick-up and drop-off.
+
+To help us identify which observations in the station-level data are due to rebalancing events (i.e., bike share workers picking up or dropping off bikes), 
