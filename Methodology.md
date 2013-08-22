@@ -47,7 +47,7 @@ and the log odds as
 <img src="http://latex.codecogs.com/gif.latex?log\ odds(\hat{p}) = log(\frac{\hat{p}}{1 - \hat{p}})" border="0"/>
 </p>
 
-With the incorporation of these three log odds predictors, the equation that models the probability of a slot being full is
+With the incorporation of these three log odds predictors (i.e., the log odds for the current time, 15 minutes ago, and 30 minutes ago), the equation that models the probability of a slot being full is
 
 <p align="center">
 <img src="http://latex.codecogs.com/gif.latex?\hat{p}_{15\ min\ from\ now} = \frac{1}{1-e^{-\delta}}" border="0"/>
@@ -61,5 +61,5 @@ This modeled probability can be used in the <a href="http://en.wikipedia.org/wik
 
 Once we run our model we can find the expected number of bikes at a station by multiplying the probability of a slot being full and N, the number of slots at the station.
 
-## Other Methods Considered
-We also tried ordinal logistic regression, linear regression, and k-nearest neighbors regression.  These methods were not as successful for predicting the number of bikes for a variety of reasons. K-nearest neighbors was unsuccessful because the homogeneity of observations resulted in the model not being able to differentiate between candidate neighbors that were exact matches for the unlabeled point. We encountered problems with linear regression because the lack of boundary constraints. We dismissed ordinal regression at this time because of implementation issues.
+## Other Methods
+We also considered ordinal logistic regression, linear regression, and k-nearest neighbors regression.  These methods were not as successful for predicting the number of bikes for a variety of reasons. K-nearest neighbors was unsuccessful because the homogeneity of observations resulted in the model not being able to differentiate between candidate neighbors that were exact matches for the unlabeled point. We encountered problems with linear regression because the lack of boundary constraints. We dismissed ordinal regression at this time because of implementation issues.
