@@ -27,7 +27,7 @@ python app.py
 
 To exit virtualenv:
 
-```
+````
 deactivate
-```
+````
 
