@@ -5,6 +5,13 @@ Using the rate parameters estimated by the Poisson model and the current number 
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_simulated_number_of_bikes.PNG?raw=true"/>
 </p>
 
+##Using Predictions to Stock Stations
+Not only can we infer conditional distributions, we can also assess the probability of the bike station becoming empty or full at any time in the interval for any initial value of bikes.  Then, for any tolerance level, we can suggest an appropriate initial bike choice. The graph below shows the number of bikes at a station at beginning of a time interval on the x-axis and the probability that the station will be empty at the end of the two hours on the y-axis.
+
+<p align="center">
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png?raw=true" border="0"/>
+</p>
+If we wanted to be 95% sure that a station would not empty out in the next two hours, we would initially stock the station with 19 bikes.
 
 ## Mean Squared Error Validation
 
@@ -38,10 +45,4 @@ where n is the number of times the model is fit using the rolling training set p
 
 <p align="center">
 <img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_ind_poisson.png?raw=true" border="0"/>
-</p>
-
-##Using Predictions to Stock Stations
-
-<p align="center">
-<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png?raw=true" border="0"/>
 </p>
