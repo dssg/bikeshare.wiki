@@ -6,7 +6,7 @@ Every few minutes, these APIs provide the location of each station and update th
 
 Take a peek at [Boston's](http://www.thehubway.com/data/stations/bikeStations.xml) XML API. [Chicago](http://divvybikes.com/stations/json) uses the JSON API. Each version of the API has a different data schema, which we explain below.
 
-Researcher [Oliver O'Brien](http://oobrien.com/) has been crawling these APIs since each system launched and extracts data from each API every 2 minutes. He gave us this historical data, which we imported into a PostgreSQL database. To add to this historical data, we have written scrapers (`scrapers`) that update our database every minute. Unfortunately, we cannot distribute the historical data at this time, but you are more than welcome to use our scrapers to gather your own data.
+Researcher [Oliver O'Brien](http://oobrien.com/) has been crawling these APIs since each system launched, and his scrapers extract data from each API every 2 minutes. He gave us this historical data, which we imported into a PostgreSQL database. To add to this historical data, we have written scrapers (`scrapers`) that update our database every minute. Unfortunately, we cannot distribute the historical data at this time, but you are more than welcome to use our scrapers to gather your own data.
 
 We also use historical weather data as a predictor in our models. We've written scripts to get it from Forecast.io (details below).
 
