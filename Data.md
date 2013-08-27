@@ -1,6 +1,6 @@
 ##Real-Time Bike Share Station Availability and Weather
 
-[Alta Bicycle Share](http://www.altabicycleshare.com/) runs the bike share systems in [Boston](thehubway.com/), [Washington DC](http://www.capitalbikeshare.com/), [Minneapolis](https://www.niceridemn.org/), [New York](http://citibikenyc.com/), and [Chicago](http://divvybikes.com/). The website for each system allows public access to either an XML ("Version 1") or JSON ("Version 2") API. 
+[Alta Bicycle Share](http://www.altabicycleshare.com/) runs the bike share systems in [Boston](thehubway.com/), [Washington D.C.](http://www.capitalbikeshare.com/), [Minneapolis](https://www.niceridemn.org/), [New York](http://citibikenyc.com/), and [Chicago](http://divvybikes.com/). The website for each system allows public access to either an XML ("Version 1") or JSON ("Version 2") API. 
 
 Every few minutes, these APIs provide the location of each station and update the number of available bikes and free spaces at the station.  
 
