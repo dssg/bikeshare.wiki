@@ -1,4 +1,6 @@
-##Real-Time Bike Share Station Availability and Weather
+Our models use real-time bike share station data, weather data, and rebalancing data. We next discuss what these data contain as well as how we obtain them.
+
+##Real-Time Bike Share Station Availability
 
 [Alta Bicycle Share](http://www.altabicycleshare.com/) runs the bike share systems in [Boston](thehubway.com/), [Washington D.C.](http://www.capitalbikeshare.com/), [Minneapolis](https://www.niceridemn.org/), [New York](http://citibikenyc.com/), and [Chicago](http://divvybikes.com/). The website for each system allows public access to either an XML ("Version 1") or JSON ("Version 2") API. 
 
