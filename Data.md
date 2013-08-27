@@ -8,7 +8,7 @@ Take a peek at [Boston's](http://www.thehubway.com/data/stations/bikeStations.xm
 
 Researcher [Oliver O'Brien](http://oobrien.com/) has been crawling these APIs since each system launched, and his scrapers extract data from each API every 2 minutes. He gave us this historical data, which we imported into a PostgreSQL database. To add to this historical data, we have written scrapers (`scrapers`) that update our database every minute. Unfortunately, we cannot distribute the historical data at this time, but you are more than welcome to use our scrapers to gather your own data.
 
-We also use historical weather data as a predictor in our models. We've written scripts to get it from Forecast.io (details below).
+We also use historical weather data as a predictor in our models. We've written scripts that extract it from Forecast.io (details below).
 
 ###Schema of XML API (Version 1)
 Boston, Washington D.C., and Minneapolis all use the XML API. 
