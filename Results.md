@@ -43,5 +43,5 @@ where n is the number of times the model is fit using the rolling training set p
 ##Using Predictions to Stock Stations
 
 <p align="center">
-<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png" border="0"/>
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png?raw=true" border="0"/>
 </p>
