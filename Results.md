@@ -6,12 +6,12 @@ Using the rate parameters estimated by the Poisson model and the current number 
 </p>
 
 ##Using Predictions to Stock Stations
-Not only can we infer conditional distributions, we can also assess the probability of the bike station becoming empty or full at any time in the interval for any initial value of bikes.  Then, for any tolerance level, we can suggest an appropriate initial bike choice. The graph below shows the number of bikes at a station at beginning of a time interval on the x-axis and the probability that the station will be empty at the end of the two hours on the y-axis.
+Not only can we infer conditional distributions, we can also, given any initial value of bikes, calculate the probability of a bike station empty ing out or filling up at any time in a two-hour interval. Then, for any tolerance level, we can suggest an appropriate initial bike choice. The graph below shows the number of bikes at a station at beginning of a time interval (7 AM) on the x-axis. The y-axis is the probability that the station will be empty at some point between 7 and 9 AM.
 
 <p align="center">
 <img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png?raw=true" border="0"/>
 </p>
-If we wanted to be 95% sure that a station would not empty out in the next two hours, we would initially stock the station with 19 bikes.
+Now we can pick a tolerance level and figure out how many bikes we need to put at the station to achieve this tolerance level. Say that we want to be 95% sure (or have a tolerance of 5%) that the station does not empty out in the next two hours. This plot says we need initially stock the station with 19 bikes to be 95% sure. 
 
 ## Mean Squared Error Validation
 
