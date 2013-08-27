@@ -59,11 +59,11 @@ A series of metadata tables also exist in our PostgreSQL to tie a station's id (
 Using a scraper, we extract hourly temperature and precipitation information from Forecast.io.
 
 ##Rebalancing Data
-Each time a bike share driver picks up or drops off bikes at a station, the bike share company records the trip. A bike share city most helpfully provided us with rebalancing data from year of rebalancing trips. This data details what station a bike started at, what station a bike ended up at, and the times associated with pick-up and drop-off. 
+Each time a bike share driver picks up or drops off bikes at a station, the bike share company records the trip. We refer to this as rebalancing data. A bike share city most helpfully provided us with rebalancing data from year of rebalancing trips. This data details what station a bike started at, what station a bike ended up at, and the times associated with pick-up and drop-off. 
 
 In our model development phase we are assessing how much being aware of these rebalancing events affects how well we can predict the events that trigger the rebalancing of a station (i.e., whether a station is full or empty). Our intuition is that our models will not be very sensitive to the relative rarity of rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward.
 
-###Getting Station and Weather Data: Scrapers
+##Getting Station and Weather Data: Scrapers
 We have built scrapers to fetch real-time bike station and weather data.
 
 - Scrapers that update the database are deployed within a cronjob to  update the `ind` tables each minute. If you duplicate the database, you will need to set this cronjob up.
