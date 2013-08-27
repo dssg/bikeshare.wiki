@@ -65,7 +65,7 @@ A bike share city most helpfully provided us with rebalancing data from year of 
 
 To help us identify which observations in the station-level data are due to rebalancing events (i.e., bike share workers picking up or dropping off bikes), 
 
-###Getting the Data: Scrapers and Cooperation
+###Getting Station and Weather Data: Scrapers
 We have built scrapers to fetch real-time bike station and weather data.
 
 - Scrapers that update the database are deployed within a cronjob to  update the `ind` tables each minute. If you duplicate the database, you will need to set this cronjob up.
