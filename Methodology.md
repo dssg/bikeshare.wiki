@@ -6,6 +6,10 @@ Depending on the year of the observation, the number of bikes at a station is re
 
 One issue we faced was that bikes arriving and departing were relatively rare because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the observations), and we are currently assessing which method best suits our needs.
 
+We also wanted to take into account the effect of the bike share trucks. Our model's goal is to predict which stations will be empty or full if no action is taken by dispatchers. To get a clear picture of this, we needed to incorporate rebalancing data into the data provided about the number of bikes at a station. In this way we separated the changes in the number of bikes into changes caused by bike share employees and changes caused by riders. We only built our model using changes caused by riders, which reflected what the state of the station would have been without rebalancing. 
+
+During our model development process we are assessing how much taking into account these rebalancing events affects our predictions of stations being empty or full. Our intuition is that our models will not be very sensitive to the relatively rare rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward.
+
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
 ##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
