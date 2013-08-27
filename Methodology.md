@@ -1,3 +1,4 @@
+###Background: Predictors and Aggregation
 We implemented several types of models to predict the number of bikes that will be at a given station after a specified amount of time. Since we currently do not have  data that details which stations bikes were moving between, all models were fit with regard to a single station.
 
 The predictor variables of the models are the current number of bikes at a station, the available slots at a station, the hour of the day, and the current temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station fifteen and thirty minutes ago. 
@@ -6,6 +7,7 @@ Depending on the year of the observation, the number of bikes at a station is re
 
 One issue we faced was that bikes arriving and departing were relatively rare because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the observations), and we are currently assessing which method best suits our needs.
 
+###Incorporating Rebalancing Data Into the Model
 We also wanted to take into account the effect of the bike share trucks. Our model's goal is to predict which stations will be empty or full if no action is taken by dispatchers. To get a clear picture of this, we needed to incorporate rebalancing data into the data provided about the number of bikes at a station. In this way we separated the changes in the number of bikes into changes caused by bike share employees and changes caused by riders. We removed the effect of rebalancing and built our model only using changes caused by riders, which reflected what the state of the station would have been without rebalancing. 
 
 During our model development process we are assessing how much taking into account these rebalancing events affects our predictions of stations being empty or full. Our intuition is that our models will not be very sensitive to the relatively rare rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward.
