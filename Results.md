@@ -46,3 +46,25 @@ where n is the number of times the model is fit using the rolling training set p
 <p align="center">
 <img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_ind_poisson.png?raw=true" border="0"/>
 </p>
+
+##Comparing Predictions to Actual Bikes
+
+Using the Poisson model without weather incorporated, we generated the following results. Each graph displays the difference between our prediction and the actual number of bikes for all training and test sets described above. There are 90 such test sets, so each histogram displays 90 error terms. We have broken them up based on how far in advance the model was making predictions. 
+
+When predicting 15 minutes in advance, 54% of our predictions are within 1 bike of the actual bikes at the station, 82% are within 3 bikes, and 93% are within 5 bikes.
+
+<p align="center">
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/Error_for_15_Minute.png?raw=true" border="0"/>
+</p>
+
+When predicting 30 minutes in advance, 40% of our predictions are within 1 bike of the truth, 73% are within 3 bikes, and 84% are within 5 bikes.
+
+<p align="center">
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/Error_for_30_Minute.png?raw=true" border="0"/>
+</p>
+
+When predicting one hour in advance, 33% of our predictions are within 1 bike of the truth, 66% are within 3 bikes, and 77% are within 5 bikes. 
+
+<p align="center">
+<img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/Error_for_One_Hour.png?raw=true" border="0"/>
+</p>
