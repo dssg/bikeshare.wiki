@@ -1,6 +1,7 @@
-###Background: Predictors and Aggregation
+
 We implemented several types of models to predict the number of bikes that will be at a given station after a specified amount of time. Since we currently do not have  data that details which stations bikes were moving between, all models were fit with regard to a single station.
 
+###Background: Predictors and Data Aggregation
 The predictor variables of the models are the current number of bikes at a station, the available slots at a station, the hour of the day, and the current temperature. In addition to these, the logistic models use an autoregressive structure that incorporates the number of bikes at a station fifteen and thirty minutes ago. 
 
 Depending on the year of the observation, the number of bikes at a station is recorded either every minute or every two minutes. 
