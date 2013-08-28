@@ -12,14 +12,14 @@ One issue we faced was that bikes arriving and departing were relatively rare ev
 ###Incorporating Rebalancing Data Into the Model
 We also wanted to take into account the effect of the bike share trucks. Our model's goal is to predict which stations will be empty or full if no action is taken by dispatchers. To get a clear picture of this, we needed to incorporate rebalancing data into the data provided about the number of bikes at a station. In this way we separated the changes in the number of bikes into changes caused by bike share employees and changes caused by riders. We removed the effect of rebalancing and built our model only using changes caused by riders, which reflected what the state of the station would have been without rebalancing. 
 
-During our model development process we are assessing how much taking into account these rebalancing events affects our predictions of stations being empty or full. Our intuition is that our models will not be very sensitive to the relatively rare rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward.
+We are currently assessing how much taking into account these rebalancing events affects our predictions of stations being empty or full. Our intuition is that our models will not be very sensitive to the relatively rare rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward.
 
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
 ##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
 The Poisson process is a model of the waiting time between events, in our case a bike leaving or arriving at the station. We make the reasonable assumption that the arriving and leaving processes are independent. This assumption allows us to model the rates for each of these processes separately. 
 
-Below, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. Likewise the red dots indicate bikes arriving at the station. The Poisson process models the time between these dots of the same color.
+To get a sense of what this model is doing, let's take a look at an example. Below, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. Likewise the red dots indicate bikes arriving at the station. The Poisson process models the time between these dots of the same color.
 
 <p align="center">
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
