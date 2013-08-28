@@ -1,4 +1,4 @@
-We implemented several different models to predict the number of bikes that will be at a station after a specified amount of time. While we tried many models, we had most success implementing a binomial logistic model, which uses an autoregressive structure, and a Poisson Point Process model that simulates the behavior of bikes leaving and arriving at a station. We detail both of these models below.
+We implemented several different models to predict the number of bikes that will be at a station after a specified amount of time. While we tried many models, we had most success implementing a binomial logistic model that has an autoregressive component and a Poisson Point Process model that simulates the behavior of bikes leaving and arriving at a station. We detail both of these models below.
 
 One thing to bear in mind is that since we did not have access to data that details which stations bikes move between, all models were fit with regard to a single station.
 
