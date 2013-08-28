@@ -55,7 +55,7 @@ and the log odds as
 <img src="http://latex.codecogs.com/gif.latex?log\ odds(\hat{p}) = log(\frac{\hat{p}}{1 - \hat{p}})" border="0"/>
 </p>
 
-With the incorporation of these three log odds predictors (i.e., the log odds for the current time, 15 minutes ago, and 30 minutes ago), the equation that models the probability of a slot being full is
+With the incorporation of these three log odds predictors (i.e., the log odds for the current time, 15 minutes ago, and 30 minutes ago) along with the inclusion of the temporal and temperature predictor variables, the equation that models the probability of a slot being full is
 
 <p align="center">
 <img src="http://latex.codecogs.com/gif.latex?\hat{p}_{15\ min\ from\ now} = \frac{1}{1-e^{-\delta}}" border="0"/>
