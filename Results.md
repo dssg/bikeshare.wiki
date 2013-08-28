@@ -16,7 +16,7 @@ Now we can pick a tolerance level and figure out how many bikes we need to put a
 
 ## Mean Squared Error Validation
 
-To assess our model, we used out-of-sample validation with a rolling time window. We used the first year of data to train an initial model. We then used the model fit to predict the next four time steps, where each time step is a 15-minute increment. We also predicted the number of bikes at the station two hours after the training set ended. 
+To assess how well our model predicts the number of bikes at a station, we used out-of-sample validation with a rolling time window. We used the first year of data to train an initial model. We then used the model fit to predict the next four time steps, where each time step is a 15-minute increment. We also predicted the number of bikes at the station two hours after the training set ended. 
 
 To build the next model, we added one day and one hour to our training set and repeated the process of training and out-of-sample testing. Hence if our first predictions were for a Monday from 9 AM to 10 AM, the second predictions are for a Tuesday from 10 AM to 11 AM. As the size of the training set increases, we predict for times and dates throughout the week. 
 
