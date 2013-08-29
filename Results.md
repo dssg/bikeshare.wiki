@@ -14,7 +14,7 @@ The x-axis is the number of bikes at a station at beginning of a time interval (
 <p align="center">
 <img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png?raw=true" border="0"/>
 </p>
-Now we can pick a tolerance level and figure out how many bikes we need to put at the station to achieve this tolerance level. Say that we want to be 95% sure (or have a tolerance of 5%) that the station does not empty out in the next two hours. This plot shows us that we need initially stock the station with 19 bikes to be 95% sure. 
+Now we can pick a tolerance level and figure out how many bikes we need to put at the station to achieve this tolerance level. Say that we want to be 95% sure (or have a tolerance of 5%) that the station does not empty out in the next two hours. This plot shows us that we need to initially stock the station with 19 bikes to be 95% sure. 
 
 ## Mean Squared Error Validation
 
