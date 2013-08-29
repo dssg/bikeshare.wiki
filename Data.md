@@ -73,3 +73,10 @@ We have built scrapers to fetch real-time bike station and weather data.
 	2. Make sure that the tables specified in `data/create_db.sql` exist.
 	3. Each city has its own script to load weather data, named as `historical_[[city_name]].py` (e.g., [historical_boston.py](https://github.com/dssg/bikeshare/blob/master/scrapers/weather/weather_updater.py)). Simply run that script to load in the data for each city. 
 	4. To keep the data fresh, schedule an hourly cronjob (see `scrapers/crontab.example`) of [weather_updater.py](https://github.com/dssg/bikeshare/blob/master/scrapers/weather/weather_updater.py).
+
+### The Alta API's 
+- [Boston](thehubway.com/data/stations/bikeStations.xml)
+- [Minneapolis](https://secure.niceridemn.org/data2/bikeStations.xml)
+- [Washington DC](http://www.capitalbikeshare.com/data/stations/bikeStations.xml)
+- [New York](http://citibikenyc.com/stations/json)
+- [Chicago](http://divvybikes.com/stations/json)
