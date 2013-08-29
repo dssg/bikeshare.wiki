@@ -27,7 +27,17 @@ To get a sense of what this model is doing, let's take a look at an example. Bel
 
 To prepare the data for the simulation, for each fifteen minute time period in our data, we separately count up the number of bikes that have arrived and the number of bikes that have left the station.
 
-To perform the simulation, we draw from an exponential distribution where <img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>. To get a sense for how we calculate the <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>s, let's look at how we calculate <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>. Let <img src="http://latex.codecogs.com/gif.latex?Y_{ij}" border="0"/>  to be the number of arrivals in hour i on day j where <img src="http://latex.codecogs.com/gif.latex?Y_{ij}" border="0"/> is distributed  <img src="http://latex.codecogs.com/gif.latex?Poisson(\lambda_{ij})" border="0"/> and <img src="http://latex.codecogs.com/gif.latex?log(\lambda_{ij}) = alpha_i + beta_j + gamma_j" border="0"/>, and <img src="http://latex.codecogs.com/gif.latex?\alpha_i" border="0"/> is the hour indicator 
+To perform the simulation, we draw from an exponential distribution where 
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>
+</p> To get a sense for how we calculate the <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>s, let's look at how we calculate <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>. Let <img src="http://latex.codecogs.com/gif.latex?Y_{ij}" border="0"/>  to be the number of arrivals in hour i on day j where 
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?Y_{ij} ~ Poisson(\lambda_{ij})" border="0"/> 
+</p>
+and 
+<p align="center">
+<img src="http://latex.codecogs.com/gif.latex?log(\lambda_{ij}) = alpha_i + beta_j + gamma_j" border="0"/>,
+</p> and <img src="http://latex.codecogs.com/gif.latex?\alpha_i" border="0"/> is the hour indicator 
 , <img src="http://latex.codecogs.com/gif.latex?\beta_j" border="0"/> is the month indicator
 and <img src="http://latex.codecogs.com/gif.latex?\gamma_j" border="0"/> is the weekend indicator. To obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}"border="0"/> at a particular day and time, we use Maximum Likelihood Estimate to the calculate estimated coefficients <img src="http://latex.codecogs.com/gif.latex?\hat{\alpha_i}, \hat{\beta_j}, \hat{\gamma_j}"border="0"/>. We do a similar calculation to obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/> and then we sum them to get <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>
 
