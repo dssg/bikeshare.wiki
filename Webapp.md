@@ -1,6 +1,6 @@
 # Bikeshare Web App
 
-This directory contains the web app which shows a map of the current and predicted loads on bike stations. 
+We built a simple web app prototype that maps current and predicted number bikes across Washington DC's bikeshare system. The webapp is currently live at [bikeshare.dssg.io](http://bikeshare.dssg.io/).
 
 The app is built on Flask (Python minimalist web framework) and uses external libraries [Mapbox](http://www.mapbox.com/) (which uses [Leaflet](http://leafletjs.com/)) and [Bootstrap](http://getbootstrap.com/2.3.2/).
 
