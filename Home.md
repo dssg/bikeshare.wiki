@@ -10,7 +10,7 @@ Here in Chicago, we're working with Divvy Bike Share to help rebalance bikes.
 <img src="http://dssg.io/img/partners/divvy.jpg"/>
 </p>
 
-- [Problem: Bikeshare Rebalancing and System Availability](./wiki/problem)
+- [Problem: Bikeshare Rebalancing](http://dssg.io/2013/08/09/divvy-helping-chicagos-new-bike-share.html)
 - [Data: Real-Time and Historical Bike Share System Status](./wiki/data)
 - [Exploratory Analysis: Station Statistics and Information](./wiki/analysis)
 - [Methodology: A Series of Statistical Models](./wiki/methodology)
