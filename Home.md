@@ -1,4 +1,3 @@
-## About
 Bike share is citywide bike rental - you can take a bike out at a station on one street corner and drop it off at another.
 
 Popular in Europe and Asia, bike share has landed in the United States with systems popping up in Boston, DC, and New York to name a few. Soon San Francisco and Seattle will join these cities with systems of their own.
@@ -11,7 +10,6 @@ Here in Chicago, we're working with Divvy Bike Share to help rebalance bikes.
 <img src="http://dssg.io/img/partners/divvy.jpg"/>
 </p>
 
-## Sections
 - [Problem: Bikeshare Rebalancing and System Availability](./wiki/problem)
 - [Data: Real-Time and Historical Bike Share System Status](./wiki/data)
 - [Exploratory Analysis: Station Statistics and Information](./wiki/analysis)
