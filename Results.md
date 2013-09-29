@@ -9,13 +9,20 @@ Not unexpectedly, simulating with fewer bikes increases the likelihood that the 
 
 
 ##Using Predictions to Stock Stations
-Not only can we infer conditional distributions, we can also, given any initial value of bikes, calculate the probability of a bike station emptying out or filling up during a time interval. Then, for any tolerance level, we can suggest an appropriate initial bike choice. The graph below demonstrates this idea. 
-
-The x-axis is the number of bikes at a station at beginning of a time interval (7 AM) on the x-axis. The y-axis is the probability that the station will be empty. The blue line is the probability that the station will be empty at **any** time between 7 AM and 9 AM as a function of the number of bikes initially at the station. For example, if the station has 10 bikes at 7 AM, the probability that the station will be empty at some point between 7 AM and 9 AM is about 60%. The black line is the probability that the station will be empty at 9 AM. Using the same example as before, if the station starts with 10 bikes, the probability that it will be empty at 9 AM is about 50%.
+So we can use simulation to infer conditional distributions - given an initial number of bikes at this time of the day, what is the distribution of the number of bikes we'll end up with after two hours? But we can also, given any initial value of bikes, calculate the probability of a bike station emptying out or filling **at any point** during the time interval. Then, for any tolerance level - I want the station to be empty during the next two hours less than one in five times - we can suggest the **appropriate number of bikes** to put at the station. The graph below demonstrates this idea. 
 
 <p align="center">
 <img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/pr_of_empty_station.png?raw=true" border="0"/>
 </p>
+
+The x-axis is the number of bikes at a station at beginning of the time interval - 7 AM, in this case. 
+
+The y-axis is the probability that the station will be empty. 
+
+The blue line is the probability that the station will be empty at **any time** between 7 AM and 9 AM, as a function of the number of bikes initially at the station. For example, if the station has 10 bikes at 7 AM, the probability that the station will be empty at some point between 7 AM and 9 AM is about 60%. 
+
+The black line is the probability that the station will be empty **right at** 9 AM. Using the same example as before, if the station starts with 10 bikes, the probability that it will be empty at 9 AM is about 50%.
+
 Now we can pick a tolerance level and figure out how many bikes we need to put at the station to achieve this tolerance level. Say that we want to be 95% sure (or have a tolerance of 5%) that the station does not empty out in the next two hours. This plot shows us that we need to initially stock the station with 19 bikes to be 95% sure. 
 
 ## Mean Squared Error Validation
