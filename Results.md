@@ -27,20 +27,23 @@ The black line is the probability that the station will be empty **right at** 9 
 Now we can pick a tolerance level and figure out how many bikes we need to put at the station to achieve this tolerance level. Say that we want to be 95% sure (or have a tolerance of 5%) that the station does not empty out in the next two hours. This plot shows us that we need to initially stock the station with 19 bikes to be 95% sure. 
 
 ## Mean Squared Error Validation
+So that's how we're actually using our model - which we trained on historical bikeshare and weather data - to make predictions. But of course, these predictions are only as good as our model is, so we need to measure how accurate they are.
 
-To assess how well our model predicts the number of bikes at a station, we used out-of-sample validation with a rolling time window. We used the first year of data to train an initial model. We then used the model fit to predict the next four time steps, where each time step is a 15-minute increment. We also predicted the number of bikes at the station two hours after the training set ended. 
+To assess how well our model predicts the number of bikes at a station, we used **out-of-sample validation** with a **rolling time window**. We used the first year of data to train an initial model. We then used the model fit to predict the next four time steps, where each time step is a 15-minute increment. We also predicted the number of bikes at the station two hours out. 
 
-To build the next model, we added one day and one hour to our training set and repeated the process of training and out-of-sample testing. Hence if our first predictions were for a Monday from 9 AM to 10 AM, the second predictions are for a Tuesday from 10 AM to 11 AM. As the size of the training set increases, we predict for times and dates throughout the week. 
+We compared our predictions to the actual number of bikes at a station using mean squared error (MSE). We looked at two different versions of MSE: one that focused on the expected number of bikes at the station, and one in terms of the probability that a station would be empty or full. So we calculated MSE 15 minutes, 30 minutes, 45 minutes, 60 minutes, and 120 minutes in the future. 
 
-We compared our predictions to the actual number of bikes at a station using mean squared error (MSE). We looked at two different versions of MSE: one that focused on the expected number of bikes and one in terms of the probability that a station would be empty or full. For each version, we calculated MSE 15 minutes, 30 minutes, 45 minutes, 60 minutes, and 120 minutes in the future. 
+Then, we added one day and one hour to our training set, retrained our model on the first year plus that additional day and hour, predicted the number of bikes 15, 30, 45, 60, and 120 minutes out, and compared these predictions to the actual numbers in our dataset. In other words, we repeated the process of training and out-of-sample testing on a different chunk of time. Hence if our first predictions were for a Monday from 9 AM to 10 AM, the second predictions are for a Tuesday from 10 AM to 11 AM. 
 
-To calculate MSE in terms of expected number of bikes, we used our Poisson model to predict the number of bikes at a station. So for example, the MSE at 15 minutes is calculated using
+We retrain and predict over and over, steadily increasing the timespan of data our model can learn from. As the size of this training set increases, we end up predicting times and dates throughout the week.
+
+Once we're done with all our predictions, we calculate the mean squared error at each time point. To calculate MSE in terms of expected number of bikes, we used our Poisson model to predict the number of bikes at a station. So for example, the MSE at 15 minutes is calculated using
 
 <p align="center">
 <img src="http://latex.codecogs.com/gif.latex?Error_{15\ min} = \frac{1}{n} \sum (predicted\ bikes_{15\ min} - actual\ bikes_{15\ min})^2" border="0"/>
 </p>
  
-where n is the number of times the model is fit using the rolling training set process described above.
+where n is the number of times the model is fit using the rolling training set process described above. At expected, the further out we try to predict, the worse our predictions tend to be - two hours are, our guesses are off by plus or minus 5 bikes, on average.
 
 Below is the plot of MSE in terms of number of bikes for several time points after the end of the training window. 
 
@@ -60,9 +63,11 @@ where n is the number of times the model is fit using the rolling training set p
 <img src ="https://github.com/dssg/bikeshare/blob/master/for_wiki/mse_ind_poisson.png?raw=true" border="0"/>
 </p>
 
-##Comparing Predictions to Actual Bikes
+## Validation results: Comparing Poisson Model's Predictions to Actual Bikes
 
-Using the Poisson model without weather incorporated, we generated the following results. Each graph displays the difference between our prediction and the actual number of bikes for all training and test sets described above. There are 90 such test sets, so each histogram displays 90 error terms. We have broken them up based on how far in advance the model was making predictions. 
+So how did our Poisson model perform after implementing the validation described above? Rather than reporting only the *mean* squared error, it's more useful to visualize the *distribution of prediction errors* we generated during the validation. (Note: these are the validation results of a Poisson model weather predictors.) 
+
+Each graph displays the difference between our prediction and the actual number of bikes for all training and test sets described above. There are 90 such test sets, so each histogram displays 90 error terms. We have broken them up based on how far in advance the model was making predictions. 
 
 When predicting 15 minutes in advance, 54% of our predictions are within 1 bike of the actual bikes at the station, 82% are within 3 bikes, and 93% are within 5 bikes.
 
