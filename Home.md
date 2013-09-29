@@ -1,6 +1,6 @@
 <a href="http://divvybikes.com/"><img src="http://dssg.io/img/partners/divvy.jpg" align="left"></a>
 <a href="http://www.cityofchicago.org/city/en/depts/cdot.html"><img src="http://dssg.io/img/partners/cdot.jpg" align="left"></a>
-
+<br>
 Bike share is citywide bike rental - you can take a bike out at a station on one street corner and drop it off at another.
 
 Popular in Europe and Asia, bike share has landed in the United States with systems popping up in Boston, DC, and New York to name a few. Soon San Francisco and Seattle will join these cities with systems of their own.
