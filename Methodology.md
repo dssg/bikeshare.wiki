@@ -1,31 +1,46 @@
-We implemented several different models to predict the number of bikes that will be at a station after a specified amount of time. While we tried many models, we had most success implementing a binomial logistic model that has an autoregressive component and a Poisson Point Process model that simulates the behavior of bikes leaving and arriving at a station. We detail both of these models below.
+We implemented several different models to predict the number of bikes that will be at a station after a specified amount of time. We had the most success with an autoregressive **binomial logistic model** and a **Poisson Point Process model** that simulates the behavior of bikes leaving and arriving at a station. We detail both of these models below.
 
-One thing to bear in mind is that since we did not have access to data that details which stations bikes move between, we fit the models to each station individually.
+**Note**: because we did not have access to bikeshare trip data, which details which stations bikes move between, we fit the models to each station individually instead of modeling the system as a network using graphical models or similar techniques.
 
 ###Background: Predictors and Data Aggregation
-The predictor variables of the models are the current number of bikes at a station, the available slots at a station, the hour of the day, and the current temperature. In addition to these, the logistic model uses an autoregressive structure that incorporates the number of bikes at a station fifteen and thirty minutes ago. 
+The predictor variables of the models are 
+
+- the current number of bikes at a station
+- the available slots at a station
+- the hour of the day
+- the current temperature
+- the current precipitation 
+
+In addition to these, the logistic model uses an autoregressive structure that incorporates the number of bikes at a station fifteen and thirty minutes ago. 
 
 Depending on the year of the observation, the number of bikes at a station is recorded either every minute or every two minutes. 
 
-One issue we faced was that bikes arriving and departing were relatively rare events because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate (taking the maximum, minimum, or average of the number of bikes in a fifteen minute period), and we are currently assessing which method best suits our needs.
+One issue we faced was that bikes arriving and departing were relatively rare events because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data:
+
+- For the binomial logistic model, to we aggregated the number of bikes to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate - taking the maximum, minimum, or average of the number of bikes in a fifteen minute period. We are currently assessing which method best suits our needs.
+- For the Poisson model, we inferred bike arrival and departure events from the bike availability interval observations and counted how many events there were each hour.
 
 ###Incorporating Rebalancing Data Into the Model
-We also wanted to take into account the effect of the bike share trucks. Our model's goal is to predict which stations will be empty or full if no action is taken by dispatchers. To get a clear picture of this, we needed to incorporate rebalancing data into the data provided about the number of bikes at a station. In this way we separated the changes in the number of bikes into changes caused by bike share employees and changes caused by riders. We removed the effect of rebalancing and built our model only using changes caused by riders, which reflected what the state of the station would have been without rebalancing. 
+We also wanted to take into account the effect of the bike share trucks. Our model's goal is to predict which stations will be empty or full if no action is taken by dispatchers. To get a clear picture of this, we needed to incorporate rebalancing data into the data provided about the number of bikes at a station. In this way we separated the changes in the number of bikes into changes caused by bike share rebalancers - deliberately adding or removing bikes to empty or full stations - and changes caused by riders. 
 
-We are currently assessing how much taking into account these rebalancing events affects our predictions of stations being empty or full. Our intuition is that our models will not be very sensitive to the relatively rare rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward.
+We adjusted the bike availability data, and built our model only using changes caused by riders, which reflected what the state of the station would have been without rebalancing. 
+
+We are currently assessing how much taking into account these rebalancing events affects our predictions of stations being empty or full. Our intuition is that our models will not be very sensitive to the relatively rare rebalancing events, but we are running experiments to test this hypothesis. If the models are not particularly sensitive, we will most likely not use rebalancing data going forward because of the overhead of constantly gathering and incorporating this additional data source.
 
 For more details about data used to build the models, see the [data](./data) page of this wiki. 
 
 ##<a href="http://en.wikipedia.org/wiki/Poisson_process">Poisson Point Process</a>
 The Poisson process is a model of the waiting time between events, in our case a bike leaving or arriving at the station. We make the reasonable assumption that the arriving and leaving processes are independent. This assumption allows us to model the rates for each of these processes separately. 
 
-To get a sense of what this model is doing, let's take a look at an example. Below, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. Likewise the red dots indicate bikes arriving at the station. The Poisson process models the time between these dots of the same color.
+To get a sense of what this model is doing, let's take a look at an example. 
 
 <p align="center">
 <img src="https://github.com/dssg/bikeshare/blob/master/for_wiki/poisson_schema.PNG?raw=true"/>
 </p>
 
-To prepare the data for the simulation, for each fifteen minute time period in our data, we separately count up the number of bikes that have arrived and the number of bikes that have left the station.
+Here, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. Likewise the red dots indicate bikes arriving at the station. The Poisson process models the *time between these dots of the same color*.
+
+To prepare the data for the simulation, we separately count up the number of bikes that arrived and the number of bikes that left the station during each hourly time period in our data.
 
 To perform the simulation, we draw from an exponential distribution where 
 <p align="center">
@@ -39,7 +54,7 @@ and
 <img src="http://latex.codecogs.com/gif.latex?log(\lambda_{ij}) = alpha_i + beta_j + gamma_j" border="0"/>,
 </p> and <img src="http://latex.codecogs.com/gif.latex?\alpha_i" border="0"/> is the hour indicator 
 , <img src="http://latex.codecogs.com/gif.latex?\beta_j" border="0"/> is the month indicator
-and <img src="http://latex.codecogs.com/gif.latex?\gamma_j" border="0"/> is the weekend indicator. To obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}"border="0"/> at a particular day and time, we use Maximum Likelihood Estimate to the calculate estimated coefficients <img src="http://latex.codecogs.com/gif.latex?\hat{\alpha_i}, \hat{\beta_j}, \hat{\gamma_j}"border="0"/>. We do a similar calculation to obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/> and then we sum them to get <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>
+and <img src="http://latex.codecogs.com/gif.latex?\gamma_j" border="0"/> is the weekend indicator. To obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}"border="0"/> at a particular day and time, we use Maximum Likelihood Estimate to the calculate estimated coefficients <img src="http://latex.codecogs.com/gif.latex?\hat{\alpha_i}, \hat{\beta_j}, \hat{\gamma_j}"border="0"/>. We do a similar calculation to obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/> and then we sum them to get <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>.
 
 To perform the simulation, we draw from an exponential distribution where <img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>. This gives us the time the next event happens but not what type of event it is. To decide whether the event is an arrival or departure, we flip a <img src="http://latex.codecogs.com/gif.latex?\hat{p}" border="0"/> coin where  
 
@@ -51,8 +66,8 @@ We use this result to update the number of bikes at the station and simulate the
 
 If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between zero and the number of slots at the station.
 
-##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binary Logistic Regression</a>
-The binary logistic regression predicts the probability that any given slot at a station is full.  
+##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binomial Logistic Regression</a>
+Instead of predicting arrivals and departures at the station across a period of time, the binary logistic regression predicts the number of bikes at the station at the end of the time interval directly. It does this by predicting the probability that any given dock at a station is full, and multiplying that times the number of docks at the station.
 
 To incorporate the current number of bikes at the station, as well as the number of bikes 15 and 30 minutes ago, the Python package <a href="http://statsmodels.sourceforge.net/">statsmodels</a> uses the log odds of the probability of a slot being full. At any observation, we can estimate the probability of a slot being full as 
 
