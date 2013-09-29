@@ -1,5 +1,3 @@
-# Bikeshare Web App
-
 We built a simple web app prototype that maps current and predicted number bikes across Washington DC's bikeshare system. The webapp is currently live at [bikeshare.dssg.io](http://bikeshare.dssg.io/). Predictions are generated using a [pandas](http://pandas.pydata.org) and [statsmodels](http://statsmodels.sourceforge.net) implementation of the Poisson model discussed [here](https://github.com/dssg/bikeshare/wiki/Methodology).
 
 The app is built on Flask (Python minimalist web framework) and uses external libraries [Mapbox](http://www.mapbox.com/) (which uses [Leaflet](http://leafletjs.com/)) for web mapping and [Bootstrap](http://getbootstrap.com/2.3.2/) for UI.
@@ -13,7 +11,7 @@ Once we've estimated our Poisson model and pickled our model coefficients, we ca
 
 This step is executed by `predictions.py` should be set to a cron job that runs every 5 minutes. If you don't do this, the predictions shown on the app will quickly grow stale.
 
-## Running the app
+### Running the app
 Execute the following commands on your server to set up the app's environment and run the app:
 ````
 git clone https://github.com/dssg/bikeshare
