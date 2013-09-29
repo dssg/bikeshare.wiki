@@ -2,11 +2,11 @@
 <br>
 Bike share is citywide bike rental - you can take a bike out at a station on one street corner and drop it off at another.
 
-Popular in Europe and Asia, bike share has landed in the United States with systems popping up in Boston, DC, and New York to name a few. Soon San Francisco and Seattle will join these cities with systems of their own.
+Popular in Europe and Asia, bike share has landed in the United States with systems popping up in Chicago, Boston, DC, and New York. Soon San Francisco and Seattle will join these cities with systems of their own. 
 
-This wiki is the central place to learn about bike share rebalancing issues in the context of this project, the data we used, the methods we implemented, and our findings.
+To help bikeshare operators rebalance these systems, we're making an app that predict the number of bikes at a station in next hour or two.
 
-Here in Chicago, we're working with Divvy Bike Share to help rebalance bikes. 
+This wiki is the central place to learn about the bike share rebalancing problem we're solving, the predictive models and data we're using, and our model results.
 
 - [Problem: Bikeshare Rebalancing](http://dssg.io/2013/08/09/divvy-helping-chicagos-new-bike-share.html)
 - [Data: Real-Time and Historical Bike Share System Status](./wiki/data)
