@@ -40,7 +40,7 @@ To get a sense of what this model is doing, let's take a look at an example.
 
 Here, the number of bikes at a station is shown on the vertical axis, and time is on the horizontal axis. Bikes leaving the station are indicated with green arrows down and corresponding green dots on the time axis below. Likewise the red dots indicate bikes arriving at the station. The Poisson process models the *time between these dots of the same color*.
 
-To prepare the data for the simulation, we separately count up the number of bikes that arrived and the number of bikes that left the station during each hourly time period in our data.
+To prepare the data for the simulation, we separately count up the number of bikes that arrived and the number of bikes that left the station during each hourly time period in our data. This data munging was performed with the <a href="http://pandas.pydata.org/">pandas</a> Python package. 
 
 To perform the simulation, we draw from an exponential distribution where 
 <p align="center">
@@ -54,7 +54,7 @@ and
 <img src="http://latex.codecogs.com/gif.latex?log(\lambda_{ij}) = alpha_i + beta_j + gamma_j" border="0"/>,
 </p> and <img src="http://latex.codecogs.com/gif.latex?\alpha_i" border="0"/> is the hour indicator 
 , <img src="http://latex.codecogs.com/gif.latex?\beta_j" border="0"/> is the month indicator
-and <img src="http://latex.codecogs.com/gif.latex?\gamma_j" border="0"/> is the weekend indicator. To obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}"border="0"/> at a particular day and time, we use Maximum Likelihood Estimate to the calculate estimated coefficients <img src="http://latex.codecogs.com/gif.latex?\hat{\alpha_i}, \hat{\beta_j}, \hat{\gamma_j}"border="0"/>. We do a similar calculation to obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/> and then we sum them to get <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>.
+and <img src="http://latex.codecogs.com/gif.latex?\gamma_j" border="0"/> is the weekend indicator. To obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}"border="0"/> at a particular day and time, we use Maximum Likelihood Estimate to the calculate estimated coefficients <img src="http://latex.codecogs.com/gif.latex?\hat{\alpha_i}, \hat{\beta_j}, \hat{\gamma_j}"border="0"/>. We do a similar calculation to obtain <img src="http://latex.codecogs.com/gif.latex?\lambda_{departure}" border="0"/> and then we sum them to get <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>. We estimated the model using the Python package <a href="http://statsmodels.sourceforge.net/">statsmodels</a>.
 
 To perform the simulation, we draw from an exponential distribution where <img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>. This gives us the time the next event happens but not what type of event it is. To decide whether the event is an arrival or departure, we flip a <img src="http://latex.codecogs.com/gif.latex?\hat{p}" border="0"/> coin where  
 
@@ -67,7 +67,7 @@ We use this result to update the number of bikes at the station and simulate the
 If the simulation produces an arrival to a station that is already full, we treat that as though a rider showed up at the station but was unable to return his bike, and hence went to another station. The same is true of a departure from a station that is empty. This process ensures that the number of bikes produced by the simulation is between zero and the number of slots at the station.
 
 ##<a href="http://en.wikipedia.org/wiki/Logistic_regression">Binomial Logistic Regression</a>
-Instead of predicting arrivals and departures at the station across a period of time, the binary logistic regression predicts the number of bikes at the station at the end of the time interval directly. It does this by predicting the probability that any given dock at a station is full, and multiplying that times the number of docks at the station.
+Instead of predicting arrivals and departures at the station across a period of time, the binary logistic regression directly **predicts the number of bikes** at the station at the end of the time interval. It does this by predicting the probability that any given dock at a station is full, and multiplying that times the number of docks at the station.
 
 To incorporate the current number of bikes at the station, as well as the number of bikes 15 and 30 minutes ago, the Python package <a href="http://statsmodels.sourceforge.net/">statsmodels</a> uses the log odds of the probability of a slot being full. At any observation, we can estimate the probability of a slot being full as 
 
