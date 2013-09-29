@@ -1,5 +1,4 @@
-<a href="http://divvybikes.com/"><img src="http://dssg.io/img/partners/divvy.jpg" align="left"></a>
-<a href="http://www.cityofchicago.org/city/en/depts/cdot.html"><img src="http://dssg.io/img/partners/cdot.jpg" align="right"></a>
+<a href="http://divvybikes.com/"><img src="http://dssg.io/img/partners/divvy.jpg" align="right"></a>
 <br>
 Bike share is citywide bike rental - you can take a bike out at a station on one street corner and drop it off at another.
 
