@@ -47,7 +47,7 @@ To perform the simulation, we draw from an exponential distribution where
 <img src="http://latex.codecogs.com/gif.latex?\lambda = \lambda_{departure}+\lambda_{arrival}" border="0"/>
 </p> To get a sense for how we calculate the <img src="http://latex.codecogs.com/gif.latex?\lambda" border="0"/>s, let's look at how we calculate <img src="http://latex.codecogs.com/gif.latex?\lambda_{arrival}" border="0"/>. Let <img src="http://latex.codecogs.com/gif.latex?Y_{ij}" border="0"/>  to be the number of arrivals in hour i on day j where 
 <p align="center">
-<img src="http://latex.codecogs.com/gif.latex?Y_{ij} ~ Poisson(\lambda_{ij})" border="0"/> 
+<img src="http://latex.codecogs.com/gif.latex?Y_{ij} \~ Poisson(\lambda_{ij})" border="0"/> 
 </p>
 and 
 <p align="center">
