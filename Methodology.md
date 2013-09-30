@@ -17,7 +17,7 @@ Depending on the year of the observation, the number of bikes at a station is re
 
 One issue we faced was that bikes arriving and departing were relatively rare events because observations were so frequent. In order to make the bikes leaving and arriving a larger proportion of the data, we aggregated the data:
 
-- For the binomial logistic model, to we aggregated the number of bikes to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate - taking the maximum, minimum, or average of the number of bikes in a fifteen minute period. We are currently assessing which method best suits our needs.
+- For the binomial logistic model, we aggregated the number of bikes to intervals of fifteen minutes. There are several ways to choose the specific way to aggregate - taking the maximum, minimum, or average of the number of bikes in a fifteen minute period. We are currently assessing which method best suits our needs.
 - For the Poisson model, we inferred bike arrival and departure events from the bike availability interval observations and counted how many events there were each hour.
 
 ###Incorporating Rebalancing Data Into the Model
